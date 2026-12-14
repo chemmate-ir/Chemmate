@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شیمی‌یار | ChemMate</title>
+<meta name="claude:search" content="اپلیکیشن دوزبانه‌ی شیمی (فارسی و انگلیسی) با ظاهر نئونی آبی و بنفش و حالت شب و روز: ماشین‌حساب جرم مولی، جدول تناوبی کامل ۱۱۸ عنصر، آزمایشگاه سه‌بعدی با ۱۲ واکنش و آزمون سه‌سطحی. Bilingual chemistry app, periodic table, 3D lab, quiz.">
+<meta name="description" content="شیمی‌یار: جرم مولی، موازنه‌ی معادله، جدول تناوبی کامل، آزمایشگاه سه‌بعدی و آزمون شیمی | ChemMate: molar mass, equation balancer, periodic table, 3D lab and quiz.">
+<meta name="theme-color" content="#070716">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧪%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ff;--bgi:none;--card:#fff;--ink:#14143a;--mut:#5b5f8a;--ac:#0a6cff;--ac2:#8b2be2;--on:#fff;--bd:#cdd3f5;--tl:84%;--ta:0;--gl:none;--ok:#15803d;--no:#b91c1c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070716;--bgi:radial-gradient(60% 35% at 90% 0,rgba(192,132,252,.2),transparent),radial-gradient(50% 35% at 5% 8%,rgba(34,211,255,.16),transparent);--card:#0f0f2c;--ink:#e8eaff;--mut:#9aa0d6;--ac:#22d3ff;--ac2:#c084fc;--on:#060616;--bd:#2d2d6e;--tl:20%;--ta:.55;--gl:0 0 12px rgba(34,211,255,.4),0 0 26px rgba(192,132,252,.22);--ok:#4ade80;--no:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070716;--bgi:radial-gradient(60% 35% at 90% 0,rgba(192,132,252,.2),transparent),radial-gradient(50% 35% at 5% 8%,rgba(34,211,255,.16),transparent);--card:#0f0f2c;--ink:#e8eaff;--mut:#9aa0d6;--ac:#22d3ff;--ac2:#c084fc;--on:#060616;--bd:#2d2d6e;--tl:20%;--ta:.55;--gl:0 0 12px rgba(34,211,255,.4),0 0 26px rgba(192,132,252,.22);--ok:#4ade80;--no:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bgi),var(--bg);background-attachment:fixed;color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,sans-serif;padding-bottom:84px}
+header{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto;padding:10px 16px 0}
+header b{font-size:20px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header div{display:flex;gap:6px}
+main{max-width:720px;margin:0 auto;padding:8px 16px}
+h1{font-size:21px;margin:6px 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0;box-shadow:var(--gl)}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--ink);direction:ltr;text-align:left}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px}
+button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);border:0;font-weight:700;box-shadow:var(--gl)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{padding:3px 10px}
+.chips button.on{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:var(--gl)}
+.big{font-size:34px;font-weight:700;color:var(--ac);direction:ltr;text-shadow:var(--gl)}
+table{width:100%;border-collapse:collapse;direction:ltr;font-size:14px}td,th{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:left}
+.bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2));min-width:2px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.scroll{overflow-x:auto;padding:4px 0 8px}
+#pt{display:grid;grid-template-columns:repeat(18,44px);gap:3px;direction:ltr;width:max-content}
+.t{height:48px;border-radius:6px;padding:2px;text-align:center;line-height:1.15;border:1px solid hsl(var(--h) 90% 55%);background:hsl(var(--h) 65% var(--tl));color:var(--ink);box-shadow:0 0 7px hsl(var(--h) 100% 60%/var(--ta))}
+.t b{display:block;font-size:15px}.t small{font-size:9px}.t.sel{outline:2px solid var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;margin:6px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-inline-end:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px}.kv span:nth-child(odd){color:var(--mut)}
+#cv{height:320px;border-radius:14px;background:linear-gradient(#0b0b2a,#1b1052);border:1px solid var(--ac);box-shadow:var(--gl);touch-action:pan-y;overflow:hidden}
+.opt{display:block;width:100%;margin:6px 0;direction:ltr;text-align:center}.opt.ok{background:var(--ok);color:var(--on)}.opt.no{background:var(--no);color:var(--on)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--ac);box-shadow:var(--gl);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:8px 2px;font-size:13px;color:var(--mut)}nav button.on{color:var(--ac);font-weight:700}nav span{display:block;font-size:20px;line-height:1.2}
+.mut{color:var(--mut);font-size:14px}.ltr{direction:ltr;display:inline-block}
+.pg{height:6px;border-radius:3px;background:var(--bd);overflow:hidden;margin:6px 0}.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}.tp{display:grid;grid-template-columns:90px 1fr 44px;gap:8px;align-items:center;font-size:14px}.rg{filter:drop-shadow(0 0 6px var(--ac))}details summary{cursor:pointer}.w{color:var(--no)}.g{color:var(--ok)}nav button{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.gc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;margin:0}.hero{text-align:center}nav button{font-size:11px;padding:8px 0}
+footer{max-width:720px;margin:8px auto 0;padding:14px 16px;text-align:center;direction:ltr;font-size:13px;color:var(--mut);border-top:1px solid var(--bd)}footer b{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+</head>
+<body>
+<header><b>شیمی‌یار · ChemMate</b><div><button onclick="setLang()" id="bl"></button><button onclick="setSnd()" id="bs"></button><button onclick="setTheme()" id="bt"></button></div></header>
+<main id="app"></main><footer>Developed by <b>Taha Mirzapour</b></footer>
+<nav id="nav"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let LG=ld('chem-lang')||'fa',TH=ld('chem-th')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+const t=(a,b)=>LG==='fa'?a:b;
+let SND=ld('chem-snd')!=='0',AC=null,RD=false;addEventListener('pointerdown',()=>RD=true,{once:true});
+function sfx(k){if(!SND||!RD)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const q={tab:[[520,.06],[700,.06]],pop:[[640,.05]],ok:[[660,.1],[880,.16]],no:[[240,.16],[170,.24]],start:[[300,.1],[450,.1],[600,.2]],done:[[523,.12],[659,.12],[784,.12],[1047,.34]],bub:[[800,.03]]}[k];let t0=AC.currentTime;q.forEach(([fq,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=k==='no'?'sawtooth':'sine';o.frequency.value=(k==='bub'||k==='pop')?fq*(.8+Math.random()*.5):fq;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(k==='bub'?.05:.12,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02);t0+=d*.9})}catch(e){}}
+function setSnd(){SND=!SND;sv('chem-snd',SND?'1':'0');applyUI();sfx('pop')}
+addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button')&&!e.target.closest('.opt,nav'))sfx('pop')});
+function applyUI(){const d=document.documentElement;d.dataset.theme=TH;d.lang=LG;d.dir=LG==='fa'?'rtl':'ltr';$('#bl').textContent=LG==='fa'?'EN':'فا';$('#bt').textContent=TH==='dark'?'☀️':'🌙';$('#bs').textContent=SND?'🔊':'🔇'}
+function setLang(){LG=LG==='fa'?'en':'fa';sv('chem-lang',LG);applyUI();go(tab)}
+function setTheme(){TH=TH==='dark'?'light':'dark';sv('chem-th',TH);applyUI()}
+const sub=s=>s.replace(/([A-Za-z)])(\d+)/g,(m,a,d)=>a+[...d].map(x=>'₀₁₂₃₄₅₆₇₈₉'[x]).join(''));
+const CAT={a:['فلز قلیایی','Alkali metal',320],e:['قلیایی خاکی','Alkaline earth',285],w:['فلز واسطه','Transition metal',215],p:['فلز پس‌واسطه','Post-transition',190],m:['شبه‌فلز','Metalloid',255],n:['نافلز','Nonmetal',160],h:['هالوژن','Halogen',340],g:['گاز نجیب','Noble gas',50],l:['لانتانید','Lanthanide',25],c:['آکتینید','Actinide',5]};
+const SY='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+const EN='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium Scandium Titanium Vanadium Chromium Manganese Iron Cobalt Nickel Copper Zinc Gallium Germanium Arsenic Selenium Bromine Krypton Rubidium Strontium Yttrium Zirconium Niobium Molybdenum Technetium Ruthenium Rhodium Palladium Silver Cadmium Indium Tin Antimony Tellurium Iodine Xenon Caesium Barium Lanthanum Cerium Praseodymium Neodymium Promethium Samarium Europium Gadolinium Terbium Dysprosium Holmium Erbium Thulium Ytterbium Lutetium Hafnium Tantalum Tungsten Rhenium Osmium Iridium Platinum Gold Mercury Thallium Lead Bismuth Polonium Astatine Radon Francium Radium Actinium Thorium Protactinium Uranium Neptunium Plutonium Americium Curium Berkelium Californium Einsteinium Fermium Mendelevium Nobelium Lawrencium Rutherfordium Dubnium Seaborgium Bohrium Hassium Meitnerium Darmstadtium Roentgenium Copernicium Nihonium Flerovium Moscovium Livermorium Tennessine Oganesson'.split(' ');
+const FA='هیدروژن هلیم لیتیم بریلیم بور کربن نیتروژن اکسیژن فلوئور نئون سدیم منیزیم آلومینیم سیلیسیم فسفر گوگرد کلر آرگون پتاسیم کلسیم اسکاندیم تیتانیم وانادیم کروم منگنز آهن کبالت نیکل مس روی گالیم ژرمانیم آرسنیک سلنیم برم کریپتون روبیدیم استرانسیم ایتریم زیرکونیم نیوبیم مولیبدن تکنسیم روتنیم رودیم پالادیم نقره کادمیم ایندیم قلع آنتیموان تلوریم ید زنون سزیم باریم لانتان سریم پرازئودیمیم نئودیمیم پرومتیم ساماریم اروپیم گادولینیم تربیم دیسپروزیم هولمیم اربیم تولیم ایتربیم لوتتیم هافنیم تانتال تنگستن رنیم اسمیم ایریدیم پلاتین طلا جیوه تالیم سرب بیسموت پولونیم آستات رادون فرانسیم رادیم آکتینیم توریم پروتاکتینیم اورانیم نپتونیم پلوتونیم آمریسیم کوریم برکلیم کالیفرنیم انشتینیم فرمیم مندلویم نوبلیم لورنسیم رادرفوردیم دوبنیم سیبورگیم بوهریم هاسیم مایتنریم دارمشتادتیم رونتگنیم کوپرنیسیم نیهونیم فلروویم مسکویم لیورموریم تنسین اوگانسون'.split(' ');
+const MS='1.008 4.0026 6.94 9.0122 10.81 12.011 14.007 15.999 18.998 20.180 22.990 24.305 26.982 28.085 30.974 32.06 35.45 39.948 39.098 40.078 44.956 47.867 50.942 51.996 54.938 55.845 58.933 58.693 63.546 65.38 69.723 72.630 74.922 78.971 79.904 83.798 85.468 87.62 88.906 91.224 92.906 95.95 98 101.07 102.91 106.42 107.87 112.41 114.82 118.71 121.76 127.60 126.90 131.29 132.91 137.33 138.91 140.12 140.91 144.24 145 150.36 151.96 157.25 158.93 162.50 164.93 167.26 168.93 173.05 174.97 178.49 180.95 183.84 186.21 190.23 192.22 195.08 196.97 200.59 204.38 207.2 208.98 209 210 222 223 226 227 232.04 231.04 238.03 237 244 243 247 247 251 252 257 258 259 266 267 268 269 270 277 278 281 282 285 286 289 290 293 294 294'.split(' ').map(Number);
+const PB=[0,2,10,18,36,54,86,118];
+function place(z){let p=1;while(z>PB[p])p++;const i=z-PB[p-1]-1;if(p===1)return[z===1?1:18,1];if(p<4)return[i<2?i+1:i+11,p];if(p<6)return[i+1,p];if(i<2)return[i+1,p];const f=p===6?57:89;if(z>=f&&z<f+15)return[z-f+3,p===6?9:10];return[z-f-11,p]}
+function cat(z,g,r){if(r===9)return'l';if(r===10)return'c';if(z===1)return'n';if(g===1)return'a';if(g===2)return'e';if(g<=12)return'w';if(g===18)return'g';if(g===17)return'h';if([5,14,32,33,51,52].includes(z))return'm';if([6,7,8,15,16,34].includes(z))return'n';return'p'}
+const E=SY.map((s,i)=>{const z=i+1,[g,r]=place(z);let p=1;while(z>PB[p])p++;return{z,s,n:EN[i],f:FA[i],m:MS[i],g:r>8?null:g,col:g,r,p,c:cat(z,g,r)}});
+const M={};E.forEach(e=>M[e.s]=e);const nm=e=>LG==='fa'?e.f:e.n;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function parse(f){let i=0;const num=()=>{let s='';while(i<f.length&&/\d/.test(f[i]))s+=f[i++];return s?+s:1};
+function grp(){const o={};while(i<f.length){const c=f[i];if(c==='('){i++;const q=grp();if(f[i]!==')')throw new Error('(');i++;const n=num();for(const k in q)o[k]=(o[k]||0)+q[k]*n}else if(c===')')return o;else if(/[A-Z]/.test(c)){let s=c;i++;while(i<f.length&&/[a-z]/.test(f[i]))s+=f[i++];if(!M[s])throw new Error(s);o[s]=(o[s]||0)+num()}else throw new Error(c)}return o}
+const r=grp();if(i<f.length)throw new Error(')');return r}
+const mass=o=>Object.keys(o).reduce((a,k)=>a+M[k].m*o[k],0),fm=f=>mass(parse(f));
+function cfg(z){const ord=['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p','7s','5f','6d','7p'];let left=z;const o={};
+ord.forEach(k=>{const cap=2*(2*'spdf'.indexOf(k[1])+1),x=Math.min(cap,left);if(x){o[k]=x;left-=x}});
+const mv={24:['4s','3d'],29:['4s','3d'],47:['5s','4d'],79:['6s','5d']}[z];if(mv){o[mv[0]]--;o[mv[1]]++}
+const ks=Object.keys(o).sort((a,b)=>a[0]-b[0]||'spdf'.indexOf(a[1])-'spdf'.indexOf(b[1])),sh={};ks.forEach(k=>sh[k[0]]=(sh[k[0]]||0)+o[k]);
+return{str:ks.map(k=>k+'<sup>'+o[k]+'</sup>').join(' '),sh:Object.values(sh)}}
+function shellSvg(sh){let s='<svg viewBox="-85 -85 170 170" width="150" height="150"><circle r="6" fill="var(--ac2)"/>';sh.forEach((c,i)=>{const r=14+i*9.5;s+=`<circle r="${r}" fill="none" stroke="var(--bd)"/>`;for(let k=0;k<c;k++){const a=6.283*k/c;s+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="2.4" fill="var(--ac)"/>`}});return s+'</svg>'}
+
+const TABS=[['home','🏠',['خانه','Home']],['calc','⚖️',['جرم مولی','Molar']],['bal','⚛️',['موازنه','Balance']],['pt','🧪',['جدول','Table']],['lab','⚗️',['آزمایشگاه','Lab']],['quiz','🎯',['آزمون','Quiz']]];
+let tab='home';
+function go(x){tab=x;$('#nav').innerHTML=TABS.map(a=>`<button class="${a[0]===x?'on':''}" onclick="go('${a[0]}')"><span>${a[1]}</span>${t(...a[2])}</button>`).join('');$('#app').innerHTML='';({home:viewHome,calc:viewCalc,bal:viewBal,pt:viewPt,lab:viewLab,quiz:viewQuiz})[x]();window.scrollTo(0,0);sfx('tab');try{if(location.hash.slice(1)!==x)location.hash=x}catch(e){}}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(a=>a[0]===h)&&h!==tab)go(h)});
+const HC=[['calc','⚖️','جرم مولی','Molar mass','با نام یا فرمول، جرم مولی را بگیر','Get molar mass from a name or formula'],['bal','⚛️','موازنه','Balancer','معادله‌ها را خودکار موازنه کن','Balance equations automatically'],['pt','🧪','جدول تناوبی','Periodic table','۱۱۸ عنصر با آرایش الکترونی','118 elements with configurations'],['lab','⚗️','آزمایشگاه سه‌بعدی','3D lab','۱۲ واکنش زنده با صدا','12 live reactions with sound'],['quiz','🎯','آزمون و کارنامه','Quiz & report','سه سطح، بانک ۴۰ سؤالی','3 levels, 40-question banks']];
+function viewHome(){$('#app').innerHTML=`<div class="card hero"><div style="font-size:46px">🧪</div><h1>${t('شیمی را ببین، بساز، بیازمای','See it, build it, test it')}</h1><p class="mut">${t('محاسبه‌ی جرم مولی، موازنه، جدول کامل، آزمایشگاه سه‌بعدی و آزمون، همه در یک اپ.','Molar mass, balancing, a full table, a 3D lab and quizzes in one app.')}</p><div class="row"><button class="p" onclick="go('lab')">${t('ورود به آزمایشگاه','Enter the lab')}</button><button onclick="go('quiz')">${t('شروع آزمون','Start quiz')}</button></div></div><div class="grid">${HC.map(c=>`<button class="card gc" onclick="go('${c[0]}')"><span style="font-size:28px">${c[1]}</span><b>${t(c[2],c[3])}</b><small class="mut">${t(c[4],c[5])}</small></button>`).join('')}</div><div class="card"><b>${t('درباره و نصب','About and install')}</b><p class="mut">${t('هر بخش لینک مستقل دارد. روی گوشی از منوی مرورگر «Add to Home Screen» را بزن تا مثل اپ باز شود.','Every section has its own link. On a phone, use “Add to Home Screen” in the browser menu to open it like an app.')}</p><div class="row"><button onclick="shareApp()">${t('اشتراک‌گذاری لینک','Share link')}</button><button onclick="setSnd()">${SND?t('قطع صدا','Mute'):t('روشن کردن صدا','Sound on')}</button></div></div>`}
+function shareApp(){try{navigator.share?navigator.share({title:'ChemMate',url:location.href}).catch(()=>{}):navigator.clipboard.writeText(location.href)}catch(e){}}
+
+const CPS=`H2O|آب|water;CO2|کربن دی‌اکسید|carbon dioxide|گاز کربنیک;NaCl|سدیم کلرید|sodium chloride|نمک|نمک خوراکی|salt|table salt;CaCO3|کلسیم کربنات|calcium carbonate|مرمر|marble|limestone;H2SO4|سولفوریک اسید|sulfuric acid|sulphuric acid;HCl|هیدروکلریک اسید|hydrochloric acid|جوهر نمک;HNO3|نیتریک اسید|nitric acid;NaOH|سدیم هیدروکسید|sodium hydroxide|سود سوزآور|caustic soda;KOH|پتاسیم هیدروکسید|potassium hydroxide;Ca(OH)2|کلسیم هیدروکسید|calcium hydroxide|آهک;NH3|آمونیاک|ammonia;CH4|متان|methane;C2H6|اتان|ethane;C3H8|پروپان|propane;C4H10|بوتان|butane;C2H5OH|اتانول|ethanol|الکل;CH3OH|متانول|methanol;C6H12O6|گلوکز|glucose;C12H22O11|ساکارز|sucrose|شکر|sugar;CH3COOH|استیک اسید|acetic acid|سرکه|vinegar;NaHCO3|سدیم بی‌کربنات|sodium bicarbonate|جوش‌شیرین|baking soda;Na2CO3|سدیم کربنات|sodium carbonate|سودا;Fe2O3|آهن(III) اکسید|iron(III) oxide|زنگ آهن|rust;Fe3O4|آهن(II,III) اکسید|magnetite;CuSO4|مس(II) سولفات|copper(II) sulfate|کات کبود;CuO|مس(II) اکسید|copper(II) oxide;KMnO4|پتاسیم پرمنگنات|potassium permanganate;K2Cr2O7|پتاسیم دی‌کرومات|potassium dichromate;H2O2|هیدروژن پراکسید|hydrogen peroxide|آب اکسیژنه;NH4NO3|آمونیوم نیترات|ammonium nitrate;(NH4)2SO4|آمونیوم سولفات|ammonium sulfate;MgO|منیزیم اکسید|magnesium oxide;Mg(OH)2|منیزیم هیدروکسید|magnesium hydroxide;Al2O3|آلومینیم اکسید|aluminium oxide|alumina;Al2(SO4)3|آلومینیم سولفات|aluminium sulfate;AgNO3|نقره نیترات|silver nitrate;AgCl|نقره کلرید|silver chloride;KI|پتاسیم یدید|potassium iodide;KCl|پتاسیم کلرید|potassium chloride;KNO3|پتاسیم نیترات|potassium nitrate;Pb(NO3)2|سرب(II) نیترات|lead(II) nitrate;ZnO|روی اکسید|zinc oxide;ZnSO4|روی سولفات|zinc sulfate;CaO|کلسیم اکسید|calcium oxide|آهک زنده;CaCl2|کلسیم کلرید|calcium chloride;MgCl2|منیزیم کلرید|magnesium chloride;NaNO3|سدیم نیترات|sodium nitrate;Na2SO4|سدیم سولفات|sodium sulfate;SiO2|سیلیسیم دی‌اکسید|silicon dioxide|silica|سیلیس;SO2|گوگرد دی‌اکسید|sulfur dioxide;SO3|گوگرد تری‌اکسید|sulfur trioxide;NO2|نیتروژن دی‌اکسید|nitrogen dioxide;CO|کربن مونوکسید|carbon monoxide;H2S|هیدروژن سولفید|hydrogen sulfide;HF|هیدروژن فلوئورید|hydrogen fluoride;O3|ازون|ozone;H3PO4|فسفریک اسید|phosphoric acid;CuCl2|مس(II) کلرید|copper(II) chloride;FeCl3|آهن(III) کلرید|iron(III) chloride`;
+const CP=CPS.split(';').map(r=>{const a=r.split('|');return{f:a[0],fa:a[1],en:a[2],al:a.slice(1)}});
+const cn=c=>LG==='fa'?c.fa:c.en;
+const norm=s=>s.toLowerCase().replace(/[\s\u200c\-_]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک');
+function resolve(q){q=q.trim();if(!q)return null;const n=norm(q);
+const c=CP.find(c=>c.al.some(a=>norm(a)===n));if(c)return{f:c.f,name:cn(c)};
+const e=E.find(e=>norm(e.n)===n||norm(e.f)===n);if(e)return{f:e.s,name:nm(e)};
+if(/^[A-Za-z0-9()]+$/.test(q)){try{const o=parse(q),ks=Object.keys(o);if(ks.length){const c2=CP.find(c=>c.f===q);return{f:q,o,name:c2?cn(c2):(ks.length===1&&o[ks[0]]===1?nm(M[ks[0]]):'')}}}catch(x){}}
+return null}
+function sugg(q){const n=norm(q);if(!n)return[];const L=[...CP.map(c=>({k:c.al.join(''),v:c.f,l:cn(c)})),...E.map(e=>({k:e.n+e.f,v:e.s,l:nm(e)}))];return L.filter(x=>norm(x.k).includes(n)).slice(0,6)}
+const EX=['water','سدیم کلرید','Gold','H2SO4','Al2(SO4)3','glucose','آهن','CuSO4'];let MM=0;
+function viewCalc(){$('#app').innerHTML=`<h1>${t('جرم مولی','Molar mass')}</h1><div class="card"><div class="mut">${t('نام ترکیب یا عنصر (فارسی یا انگلیسی) یا فرمول را بنویس','Type a compound or element name (Persian or English) or a formula')}</div><input id="f" value="glucose" autocapitalize="off" autocomplete="off" oninput="calc()"><div class="chips" id="sg"></div><div class="chips" style="direction:ltr">${EX.map(x=>`<button onclick="$('#f').value='${x}';calc()">${x}</button>`).join('')}</div><div id="res"></div></div><div class="card"><b>${t('تبدیل گرم و مول','Grams ↔ moles')}</b><div class="row" style="margin-top:8px"><div><div class="mut">${t('گرم','grams')}</div><input id="g" inputmode="decimal" oninput="conv('g')"></div><div><div class="mut">${t('مول','moles')}</div><input id="mo" inputmode="decimal" oninput="conv('m')"></div></div><div class="mut" id="nn"></div></div>`;calc()}
+function calc(){const q=$('#f').value,el=$('#res'),sg=$('#sg');MM=0;sg.innerHTML='';
+if(!q.trim()){el.innerHTML=`<div class="mut">${t('مثلاً: آب، سدیم کلرید، Gold، H2SO4','e.g. water, sodium chloride, Gold, H2SO4')}</div>`;conv();return}
+const r=resolve(q);
+if(r){const o=r.o||parse(r.f),m=mass(o);MM=m;const dia=['H','N','O','F','Cl','Br','I'].includes(r.f);
+el.innerHTML=`${r.name?`<b>${r.name}</b> `:''}<span class="mut ltr">${sub(r.f)}</span><div class="big">${m.toFixed(3)} <small style="font-size:15px">g/mol</small></div>${dia?`<div class="mut">${t('به‌صورت مولکول','As a molecule')} ${sub(r.f+'2')}: ${(m*2).toFixed(3)} g/mol</div>`:''}<table><tr><th>${t('عنصر','Element')}</th><th>${t('تعداد','Count')}</th><th>${t('جرم','Mass')}</th><th>%</th></tr>${Object.keys(o).map(k=>{const mk=M[k].m*o[k],p=mk/m*100;return`<tr><td>${k} (${nm(M[k])})</td><td>${o[k]}</td><td>${mk.toFixed(2)}</td><td>${p.toFixed(1)}%<div class="bar" style="width:${p}%"></div></td></tr>`}).join('')}</table>`}
+else{const s=sugg(q);sg.innerHTML=s.map(x=>`<button onclick="$('#f').value='${x.v}';calc()">${x.l}</button>`).join('');el.innerHTML=`<div style="color:var(--no)">${t('پیدا نشد. از پیشنهادها انتخاب کن یا فرمول را درست بنویس.','Not found. Pick a suggestion or check the formula.')}</div>`}conv()}
+function conv(w){const g=$('#g'),mo=$('#mo');if(!MM||!g)return;if(w==='g'&&g.value!=='')mo.value=(g.value/MM).toPrecision(4);else if(w==='m'&&mo.value!=='')g.value=(mo.value*MM).toPrecision(4);$('#nn').innerHTML=mo.value!==''&&isFinite(mo.value)?`${t('تعداد ذره‌ها ≈','Particles ≈')} <span class="ltr">${(mo.value*6.022e23).toExponential(3)}</span>`:''}
+
+/* ---- balancer ---- */
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return[n/g,d/g]};
+const fad=(a,b)=>fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),fmu=(a,b)=>fr(a[0]*b[0],a[1]*b[1]),fdv=(a,b)=>fr(a[0]*b[1],a[1]*b[0]),fsb=(a,b)=>fad(a,[-b[0],b[1]]);
+function balance(R,P){const sp=[...R,...P],cs=sp.map(parse),els=[...new Set(cs.flatMap(c=>Object.keys(c)))],n=sp.length;
+const A=els.map(e=>cs.map((c,j)=>fr((c[e]||0)*(j<R.length?1:-1)))),pv=[];let r=0;
+for(let c=0;c<n&&r<A.length;c++){const p=A.findIndex((w,i)=>i>=r&&w[c][0]!==0);if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];const d=A[r][c];A[r]=A[r].map(x=>fdv(x,d));A.forEach((w,i)=>{if(i!==r&&w[c][0]!==0){const f=w[c];A[i]=w.map((x,k)=>fsb(x,fmu(f,A[r][k])))}});pv.push(c);r++}
+const fe=[...Array(n).keys()].filter(c=>!pv.includes(c));if(fe.length!==1)return{err:1};
+const x=Array(n).fill(null);x[fe[0]]=fr(1);pv.forEach((c,i)=>{x[c]=fr(-A[i][fe[0]][0],A[i][fe[0]][1])});
+let lc=1;x.forEach(v=>lc=lc*v[1]/gcd(lc,v[1]));let co=x.map(v=>v[0]*(lc/v[1]));
+if(co.every(v=>v<=0))co=co.map(v=>-v);if(co.some(v=>v<=0))return{err:1};
+const g=co.reduce(gcd);return{sp,co:co.map(v=>v/g),nr:R.length}}
+function parseEq(s){const p=s.replace(/→|⟶|=>|->|=/g,'->').split('->');if(p.length!==2)return null;const f=x=>x.split('+').map(a=>a.trim().replace(/^\d+\s*/,'')).filter(Boolean),R=f(p[0]),P=f(p[1]);return R.length&&P.length?{R,P}:null}
+const BE=['H2 + O2 -> H2O','Fe + O2 -> Fe2O3','C3H8 + O2 -> CO2 + H2O','Al + HCl -> AlCl3 + H2','KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O','C6H12O6 + O2 -> CO2 + H2O','Al2(SO4)3 + Ca(OH)2 -> Al(OH)3 + CaSO4'];
+const EQB=[...BE,'Na + H2O -> NaOH + H2','CH4 + O2 -> CO2 + H2O','N2 + H2 -> NH3','Mg + O2 -> MgO','CaCO3 + HCl -> CaCl2 + H2O + CO2','C2H5OH + O2 -> CO2 + H2O','Fe2O3 + CO -> Fe + CO2','H2O2 -> H2O + O2','NH3 + O2 -> NO + H2O','P + O2 -> P4O10','Zn + HCl -> ZnCl2 + H2','C4H10 + O2 -> CO2 + H2O','Fe + H2O -> Fe3O4 + H2'];
+function viewBal(){$('#app').innerHTML=`<h1>${t('پنل موازنه‌ی معادله','Equation balancer')}</h1><div class="card"><div class="mut">${t('واکنش‌دهنده‌ها را با + و فراورده‌ها را بعد از -> یا → بنویس. ضریب لازم نیست.','Reactants joined by +, then -> or →, then products. No coefficients needed.')}</div><input id="eq" value="Fe + O2 -> Fe2O3" autocomplete="off" oninput="doBal()"><div class="chips" style="direction:ltr">${BE.map((x,i)=>`<button onclick="$('#eq').value=BE[${i}];doBal()">${x}</button>`).join('')}</div><div id="br"></div></div>`;doBal()}
+function doBal(){const el=$('#br'),e=parseEq($('#eq').value);if(!e){el.innerHTML=`<div class="mut">${t('قالب: واکنش‌دهنده‌ها -> فراورده‌ها','Format: reactants -> products')}</div>`;return}
+let b;try{b=balance(e.R,e.P)}catch(x){el.innerHTML=`<div style="color:var(--no)">${t('نماد یا فرمول نامعتبر:','Invalid symbol or formula:')} ${x.message}</div>`;return}
+if(b.err){el.innerHTML=`<div style="color:var(--no)">${t('این معادله قابل موازنه نیست یا جواب یکتا ندارد.','This equation cannot be balanced uniquely.')}</div>`;return}
+const sd=(a,z)=>b.sp.slice(a,z).map((f,k)=>(b.co[a+k]>1?b.co[a+k]+' ':'')+sub(f)).join(' + '),ms=(a,z)=>b.sp.slice(a,z).reduce((s,f,k)=>s+b.co[a+k]*fm(f),0),l=ms(0,b.nr),rr=ms(b.nr,b.sp.length);
+el.innerHTML=`<div class="big" style="font-size:22px;line-height:1.5">${sd(0,b.nr)} → ${sd(b.nr,b.sp.length)}</div><table><tr><th>${t('ماده','Species')}</th><th>${t('ضریب','Coeff.')}</th><th>g/mol</th></tr>${b.sp.map((f,i)=>`<tr><td>${sub(f)}</td><td>${b.co[i]}</td><td>${fm(f).toFixed(2)}</td></tr>`).join('')}</table><p class="mut">${t('پایستگی جرم','Mass conservation')}: ${l.toFixed(2)} g = ${rr.toFixed(2)} g ✓</p>`}
+
+function viewPt(){$('#app').innerHTML=`<h1>${t('جدول تناوبی (۱۱۸ عنصر)','Periodic table (118 elements)')}</h1><div class="leg">${Object.values(CAT).map(c=>`<span><i style="background:hsl(${c[2]} 90% 55%)"></i>${t(c[0],c[1])}</span>`).join('')}</div><div class="scroll"><div id="pt" style="direction:ltr"></div></div><div id="det"></div>`;
+$('#pt').innerHTML=E.map(e=>`<button class="t" id="t${e.z}" style="--h:${CAT[e.c][2]};grid-column:${e.col};grid-row:${e.r>8?e.r:e.r}" onclick="show(${e.z})"><small>${e.z}</small><b>${e.s}</b></button>`).join('');show(8)}
+function show(z){const e=E[z-1],c=cfg(z);document.querySelectorAll('.t').forEach(x=>x.classList.remove('sel'));$('#t'+z).classList.add('sel');
+$('#det').innerHTML=`<div class="card"><div class="row"><div><div class="big">${e.s}</div><b>${nm(e)}</b><div class="mut ltr">${LG==='fa'?e.n:e.f}</div></div><div style="flex:0 0 150px">${shellSvg(c.sh)}</div></div><div class="kv"><span>${t('عدد اتمی','Atomic number')}</span><span>${e.z}</span><span>${t('جرم اتمی','Atomic mass')}</span><span>${e.m} g/mol</span><span>${t('گروه','Group')}</span><span>${e.g||'—'}</span><span>${t('دوره','Period')}</span><span>${e.p}</span><span>${t('دسته','Category')}</span><span>${t(CAT[e.c][0],CAT[e.c][1])}</span><span>${t('الکترون لایه‌ها','Shell electrons')}</span><span class="ltr">${c.sh.join(', ')}</span><span>${t('آرایش الکترونی','Configuration')}</span><span class="ltr">${c.str}</span></div></div>`}
+
+const EXP=[
+{n:['خنثی‌سازی','Neutralization'],eq:'HCl + NaOH → NaCl + H2O',sp:['HCl','NaOH','NaCl','H2O'],c0:0xe91e8c,c1:0xe8f6f3,b:0,f:0,p:0,d:['فنل‌فتالئین در محیط بازی صورتی است و با افزودن اسید بی‌رنگ می‌شود.','Phenolphthalein is pink in base and turns colourless as acid neutralizes it.']},
+{n:['منیزیم + اسید','Mg + acid'],eq:'Mg + 2HCl → MgCl2 + H2',sp:['Mg','HCl','MgCl2','H2'],c0:0xcfe8ef,c1:0xd6ecf2,b:.5,f:0,p:0,d:['منیزیم حل می‌شود و حباب‌های هیدروژن بالا می‌آیند.','Magnesium dissolves and hydrogen bubbles rise.']},
+{n:['جوش‌شیرین + سرکه','Baking soda + vinegar'],eq:'NaHCO3 + CH3COOH → CH3COONa + H2O + CO2',sp:['NaHCO3','CH3COOH','CO2'],c0:0xf1ecd8,c1:0xeee9d6,b:.3,f:1,p:0,d:['گاز CO2 آزاد می‌شود و کف بالا می‌آید.','CO2 is released and foam rises.']},
+{n:['آهن + مس سولفات','Iron + copper sulfate'],eq:'Fe + CuSO4 → FeSO4 + Cu',sp:['Fe','CuSO4','FeSO4','Cu'],c0:0x1e7bd8,c1:0x9fd6a8,b:0,f:0,p:0xb4602c,d:['آهن فعال‌تر از مس است: آبی به سبز کم‌رنگ تبدیل و مس قهوه‌ای رسوب می‌کند.','Iron is more reactive than copper: blue turns pale green and brown copper settles.']},
+{n:['نقره نیترات + نمک','Silver nitrate + salt'],eq:'AgNO3 + NaCl → AgCl + NaNO3',sp:['AgNO3','NaCl','AgCl','NaNO3'],c0:0xdfeff2,c1:0xdfeff2,b:0,f:0,p:0xffffff,d:['رسوب سفید نقره کلرید تشکیل می‌شود.','White silver chloride precipitate forms.']},
+{n:['باران طلایی','Golden rain'],eq:'Pb(NO3)2 + 2KI → PbI2 + 2KNO3',sp:['Pb(NO3)2','KI','PbI2','KNO3'],c0:0xe8f3f5,c1:0xe8f3f5,b:0,f:0,p:0xffd400,d:['رسوب زردرنگ سرب یدید مثل باران طلایی فرو می‌ریزد.','Yellow lead iodide falls like golden rain.']},
+{n:['خمیردندان فیل','Elephant toothpaste'],eq:'2H2O2 → 2H2O + O2',sp:['H2O2','H2O','O2'],c0:0xc084fc,c1:0xa78bfa,b:.2,f:1,p:0,d:['تجزیه‌ی سریع هیدروژن پراکسید، اکسیژن و کف فراوان می‌دهد.','Rapid decomposition of hydrogen peroxide makes oxygen and lots of foam.']},
+{n:['مس هیدروکسید','Copper hydroxide'],eq:'CuSO4 + 2NaOH → Cu(OH)2 + Na2SO4',sp:['CuSO4','NaOH','Cu(OH)2','Na2SO4'],c0:0x2a8cff,c1:0x8fc7ff,b:0,f:0,p:0x1f5fd0,d:['رسوب ژلاتینی آبی مس(II) هیدروکسید تشکیل می‌شود.','A gelatinous blue copper(II) hydroxide precipitate forms.']},
+{n:['پرمنگنات + اگزالیک','Permanganate + oxalic'],eq:'2KMnO4 + 5H2C2O4 + 3H2SO4 → K2SO4 + 2MnSO4 + 10CO2 + 8H2O',sp:['KMnO4','H2C2O4','MnSO4','CO2'],c0:0x9b1fe8,c1:0xf3e8f7,b:.3,f:0,p:0,d:['رنگ بنفش پرمنگنات کم‌کم محو و گاز CO2 آزاد می‌شود.','Purple permanganate fades while CO2 bubbles off.']},
+{n:['آهن(III) + تیوسیانات','Iron(III) + thiocyanate'],eq:'FeCl3 + 3KSCN → Fe(SCN)3 + 3KCl',sp:['FeCl3','KSCN','Fe(SCN)3','KCl'],c0:0xf5e9a8,c1:0xb01020,b:0,f:0,p:0,d:['رنگ زرد به قرمز خونی تبدیل می‌شود.','Yellow turns blood red.']},
+{n:['مرمر + اسید','Marble + acid'],eq:'CaCO3 + 2HCl → CaCl2 + H2O + CO2',sp:['CaCO3','HCl','CaCl2','CO2'],c0:0xdfeff2,c1:0xe5f2f4,b:.45,f:0,p:0xffffff,d:['کلسیم کربنات حل می‌شود و حباب‌های CO2 بالا می‌آیند.','Calcium carbonate dissolves and CO2 bubbles rise.']},
+{n:['برقکافت آب','Water electrolysis'],eq:'2H2O → 2H2 + O2',sp:['H2O','H2','O2'],c0:0x5ad8ff,c1:0x7aa8ff,b:.8,f:0,p:0,d:['جریان برق آب را به هیدروژن و اکسیژن تجزیه می‌کند.','Electric current splits water into hydrogen and oxygen.']}];
+let L=null,xi=0;
+function viewLab(){L=null;$('#app').innerHTML=`<h1>${t('آزمایشگاه سه‌بعدی','3D lab')}</h1><div id="cv"></div><div class="mut">${t('برای چرخاندن ظرف روی آن بکش.','Drag the beaker to rotate it.')}</div><div class="chips" id="xc">${EXP.map((x,i)=>`<button onclick="pick(${i})">${t(...x.n)}</button>`).join('')}</div><div class="row"><button class="p" onclick="L&&(L.run=true,sfx('start'))">${t('شروع واکنش','Start reaction')}</button><button onclick="pick(xi)">${t('از نو','Reset')}</button></div><div class="card" id="xinfo"></div>`;
+if(!window.THREE){$('#cv').innerHTML=`<p style="padding:20px;color:#fff">${t('موتور سه‌بعدی بارگذاری نشد.','3D engine failed to load.')}</p>`;pick(xi);return}initLab();pick(xi)}
+function pick(i){xi=i;const x=EXP[i];document.querySelectorAll('#xc button').forEach((b,k)=>b.classList.toggle('on',k===i));
+$('#xinfo').innerHTML=`<div class="ltr" style="direction:ltr">${sub(x.eq)}</div><p>${t(...x.d)}</p><div class="chips" style="direction:ltr">${x.sp.map(f=>`<span class="card" style="margin:0;padding:1px 10px">${sub(f)}: ${fm(f).toFixed(2)}</span>`).join('')}</div>`;
+if(L){L.ex=x;L.t=0;L.run=false;L.c0.setHex(x.c0);L.c1.setHex(x.c1);L.mat.color.setHex(x.c0);L.pm.color.setHex(x.p||1);L.ps.forEach(p=>L.g.remove(p.m));L.ps=[]}}
+function initLab(){const box=$('#cv'),W=box.clientWidth,H=320,r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setSize(W,H);r.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(r.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,W/H,.1,50);cam.position.set(0,3,10);cam.lookAt(0,1.6,0);
+sc.add(new THREE.AmbientLight(0xffffff,.6));const l1=new THREE.PointLight(0x22d3ff,1.2,24);l1.position.set(-5,3,4);const l2=new THREE.PointLight(0xc084fc,1.2,24);l2.position.set(5,4,-3);sc.add(l1,l2);
+const g=new THREE.Group();sc.add(g);
+const gm=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.2,side:THREE.DoubleSide,shininess:90});
+const gl=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.45,3.6,32,1,true),gm);gl.position.y=1.8;g.add(gl);g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.45,.08,32),gm));
+const mat=new THREE.MeshPhongMaterial({transparent:true,opacity:.82}),liq=new THREE.Mesh(new THREE.CylinderGeometry(1.52,1.45,1,32),mat);liq.scale.y=2;liq.position.y=1.04;g.add(liq);
+const ds=new THREE.Mesh(new THREE.CylinderGeometry(3,3,.2,48),new THREE.MeshPhongMaterial({color:0x15153a}));ds.position.y=-.14;g.add(ds);
+[[2.6,0x22d3ff],[3,0xc084fc]].forEach(a=>{const rg=new THREE.Mesh(new THREE.TorusGeometry(a[0],.04,8,64),new THREE.MeshBasicMaterial({color:a[1]}));rg.rotation.x=Math.PI/2;rg.position.y=.02;g.add(rg)});
+L={g,mat,ex:EXP[xi],t:0,run:false,ps:[],c0:new THREE.Color(),c1:new THREE.Color(),pm:new THREE.MeshPhongMaterial({color:0xffffff})};
+const sg=new THREE.SphereGeometry(1,10,10),bm=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.7}),fo=new THREE.MeshPhongMaterial({color:0xffffff});
+function spawn(k){const m=new THREE.Mesh(sg,k===1?fo:k===2?L.pm:bm),a=Math.random()*6.28,rr=Math.random()*1.1;m.scale.setScalar(k===1?.18+Math.random()*.2:k===2?.06+Math.random()*.06:.05+Math.random()*.07);m.position.set(Math.cos(a)*rr,k===1?2:k===2?1.9:.3,Math.sin(a)*rr);g.add(m);L.ps.push({m,k,vy:k===1?.025:k===2?-.02:.03+Math.random()*.02,life:k===2?1e9:k===1?110:70+Math.random()*30,fl:.12+Math.random()*.25})}
+let dn=false,lx=0;const cv=r.domElement;cv.onpointerdown=e=>{dn=true;lx=e.clientX};addEventListener('pointerup',()=>dn=false);cv.onpointermove=e=>{if(dn){g.rotation.y+=(e.clientX-lx)*.01;lx=e.clientX}};
+(function tick(){if(!document.body.contains(cv))return;requestAnimationFrame(tick);const x=L.ex;
+if(L.run){L.t=Math.min(1,L.t+.004);mat.color.copy(L.c0).lerp(L.c1,L.t);if(Math.random()<x.b){spawn(0);if(Math.random()<.1)sfx('bub')}if(x.f&&L.t<.9&&Math.random()<.7)spawn(1);if(x.p&&L.t<.85&&Math.random()<.8)spawn(2);if(L.t>=1)L.run=false}
+L.ps=L.ps.filter(p=>{const y=p.m.position;if(p.k===2){if(y.y>p.fl)y.y+=p.vy}else{y.y+=p.vy;p.life--;if(p.k===1&&y.y>3.5){y.y=3.5;y.x*=1.01;y.z*=1.01}if(p.k===0&&y.y>2.05)p.life=0}if(p.life<=0){g.remove(p.m);return false}return true});
+if(!dn)g.rotation.y+=.004;r.render(sc,cam)})()}
+
+const LV=[[['آسان','Easy'],['نماد، نام و دسته‌ی عنصرها','Symbols, names, categories']],[['متوسط','Medium'],['عدد اتمی، گروه، دوره و جرم اتمی','Number, group, period, mass']],[['سخت','Hard'],['جرم مولی، مول، درصد جرمی و موازنه','Molar mass, moles, mass %, balancing']]];
+const TP={sym:['نماد و نام','Symbols'],num:['عدد اتمی','Atomic number'],grp:['گروه','Group'],per:['دوره','Period'],cat:['دسته‌بندی','Categories'],mass:['جرم اتمی','Atomic mass'],mm:['جرم مولی','Molar mass'],mol:['مول','Moles'],pct:['درصد جرمی','Mass %'],bal:['موازنه','Balancing']};
+const RK=[[0,['مبتدی','Beginner'],'🧫'],[20,['آشنا','Novice'],'🔬'],[35,['کاربلد','Skilled'],'⚗️'],[50,['ماهر','Proficient'],'🧪'],[70,['استاد','Expert'],'⚛️'],[88,['نابغه','Genius'],'🏆']];
+const rkOf=a=>RK.filter(r=>a>=r[0]).pop(),abil=(l,s)=>s/40*(34+l*33),rnd=a=>a[Math.floor(Math.random()*a.length)],cn2=k=>t(CAT[k][0],CAT[k][1]);
+const o4=(c,pool)=>{const o=new Set([c]);for(const x of shuf(pool)){if(o.size>=4)break;o.add(x)}return shuf([...o])};
+function numOpts(v,d,sp){const s=new Set([v.toFixed(d)]);let k=0;while(s.size<4&&k++<60){const x=v+(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*6))*sp;if(x>0)s.add(x.toFixed(d))}return shuf([...s])}
+function genQ(l){let e;
+if(l===0){const pool=E.filter(x=>x.z<=36);e=rnd(pool);const k=rnd([0,0,1,1,2,3]);
+if(k===0)return{tp:'sym',t:t(`نماد شیمیایی «${nm(e)}» کدام است؟`,`What is the symbol of ${nm(e)}?`),c:e.s,o:o4(e.s,pool.map(x=>x.s))};
+if(k===1)return{tp:'sym',t:t(`نماد ${e.s} مربوط به کدام عنصر است؟`,`Which element has the symbol ${e.s}?`),c:nm(e),o:o4(nm(e),pool.map(nm))};
+if(k===2)return{tp:'cat',t:t(`${nm(e)} در کدام دسته قرار دارد؟`,`Which category does ${nm(e)} belong to?`),c:cn2(e.c),o:o4(cn2(e.c),Object.keys(CAT).map(cn2))};
+e=rnd(pool.filter(x=>x.z<=20));return{tp:'num',t:t(`عدد اتمی ${nm(e)} چند است؟`,`What is the atomic number of ${nm(e)}?`),c:''+e.z,o:numOpts(e.z,0,1)}}
+if(l===1){const pool=E.filter(x=>x.z<=86);e=rnd(pool);let k=rnd(['num','grp','per','cat','mass','who']);if(k==='grp'&&!e.g)k='num';
+if(k==='num')return{tp:'num',t:t(`عدد اتمی ${nm(e)} چند است؟`,`Atomic number of ${nm(e)}?`),c:''+e.z,o:numOpts(e.z,0,1+Math.floor(e.z/20))};
+if(k==='grp')return{tp:'grp',t:t(`${nm(e)} در کدام گروه جدول است؟`,`Which group is ${nm(e)} in?`),c:''+e.g,o:o4(''+e.g,[...Array(18)].map((_,i)=>''+(i+1)))};
+if(k==='per')return{tp:'per',t:t(`${nm(e)} در کدام دوره است؟`,`Which period is ${nm(e)} in?`),c:''+e.p,o:o4(''+e.p,['1','2','3','4','5','6'])};
+if(k==='cat')return{tp:'cat',t:t(`دسته‌ی ${nm(e)} کدام است؟`,`Category of ${nm(e)}?`),c:cn2(e.c),o:o4(cn2(e.c),Object.keys(CAT).map(cn2))};
+if(k==='mass')return{tp:'mass',t:t(`جرم اتمی تقریبی ${nm(e)} (گردشده) چند g/mol است؟`,`Approximate atomic mass of ${nm(e)} (rounded, g/mol)?`),c:''+Math.round(e.m),o:numOpts(Math.round(e.m),0,Math.max(1,Math.round(e.m/15)))};
+return{tp:'num',t:t(`کدام عنصر عدد اتمی ${e.z} دارد؟`,`Which element has atomic number ${e.z}?`),c:nm(e),o:o4(nm(e),pool.map(nm))}}
+const k=rnd(['mm','mm','mol','pct','bal','bal']),c=rnd(CP),M0=fm(c.f);
+if(k==='mm')return{tp:'mm',t:t(`جرم مولی ${cn(c)} (${sub(c.f)}) چند g/mol است؟`,`Molar mass of ${cn(c)} (${sub(c.f)}) in g/mol?`),c:M0.toFixed(1),o:numOpts(M0,1,Math.max(1,Math.round(M0/25)))};
+if(k==='mol'){const n=rnd([.25,.5,1,2,3,5]),g=(n*M0).toFixed(1),s=new Set();[.25,.5,2,3,4,1.5].forEach(f=>s.add(''+parseFloat((n*f).toPrecision(3))));s.delete(''+n);return{tp:'mol',t:t(`در ${g} گرم ${cn(c)} (${sub(c.f)}) چند مول وجود دارد؟`,`How many moles are in ${g} g of ${cn(c)} (${sub(c.f)})?`),c:''+n,o:shuf([''+n,...shuf([...s]).slice(0,3)])}}
+if(k==='pct'){const o=parse(c.f),ks=Object.keys(o);if(ks.length<2)return null;const el=rnd(ks),p=M[el].m*o[el]/M0*100;return{tp:'pct',t:t(`درصد جرمی ${nm(M[el])} در ${cn(c)} (${sub(c.f)}) چقدر است؟`,`Mass percent of ${nm(M[el])} in ${cn(c)} (${sub(c.f)})?`),c:p.toFixed(1)+'%',o:numOpts(p,1,3).map(x=>x+'%')}}
+const eq=rnd(EQB),pe=parseEq(eq),b=balance(pe.R,pe.P);if(b.err)return null;
+if(Math.random()<.5){const s=b.co.reduce((a,x)=>a+x,0);return{tp:'bal',t:t(`مجموع ضریب‌های معادله‌ی «${eq}» پس از موازنه چند است؟`,`Sum of coefficients after balancing “${eq}”?`),c:''+s,o:numOpts(s,0,1)}}
+const i=Math.floor(Math.random()*b.sp.length);return{tp:'bal',t:t(`پس از موازنه‌ی «${eq}»، ضریب ${sub(b.sp[i])} چند است؟`,`After balancing “${eq}”, what is the coefficient of ${sub(b.sp[i])}?`),c:''+b.co[i],o:numOpts(b.co[i],0,1)}}
+function mkQ0(l){const qs=[],seen=new Set();let n=0;while(qs.length<40&&n++<4000){const q=genQ(l);if(q&&!seen.has(q.t)){seen.add(q.t);qs.push(q)}}return qs}
+const BANK={};
+function bank(l){const k=l+LG;if(BANK[k])return BANK[k];let sd=(l+1)*7919;const og=Math.random;Math.random=()=>{sd=sd+0x6D2B79F5|0;let x=Math.imul(sd^sd>>>15,1|sd);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};let b;try{b=mkQ0(l)}finally{Math.random=og}return BANK[k]=b}
+const mkQ=l=>shuf(bank(l)).slice(0,10).map(q=>({...q,o:shuf(q.o)}));
+const hist=()=>{try{return JSON.parse(ld('chem-hist')||'[]')}catch(e){return[]}};
+const dt=ms=>new Date(ms).toLocaleDateString(LG==='fa'?'fa-IR':'en-US');
+function viewQuiz(){Q=null;const H=hist(),ab=H.length?Math.max(...H.map(h=>abil(h.l,h.s*40/(h.n||40)))):null,R=ab!==null?rkOf(ab):null;
+$('#app').innerHTML=`<h1>${t('آزمون','Quiz')}</h1><div class="card" style="text-align:center"><div class="mut">${t('سطح فعلی شما','Your current level')}</div><div style="font-size:44px">${R?R[2]:'❔'}</div><div class="big" style="font-size:26px">${R?t(...R[1]):t('هنوز آزمونی نداده‌ای','No quiz taken yet')}</div></div>${LV.map((x,i)=>{const a=H.filter(h=>h.l===i);return`<div class="card"><b>${t('سطح','Level')} ${t(...x[0])}</b><div class="mut">${t(...x[1])} · ${t('بانک ۴۰ سؤالی · هر آزمون ۱۰ سؤال تصادفی','40-question bank · 10 random per exam')}${a.length?` · ${t('بهترین','Best')}: ${Math.max(...a.map(h=>Math.round(h.s/(h.n||40)*100)))}%`:''}</div><button class="p" style="margin-top:8px" onclick="startQ(${i})">${t('شروع','Start')}</button></div>`}).join('')}${H.length?`<div class="card"><b>${t('آخرین نتیجه‌ها','Recent results')}</b>${H.slice(-5).reverse().map(h=>`<div class="mut">${t(...LV[h.l][0])} · ${h.s}/${h.n||40} · ${dt(h.d)}</div>`).join('')}</div>`:''}`}
+function startQ(l){Q={l,qs:mkQ(l),i:0,s:0,a:false,t0:Date.now(),res:[]};qR()}
+function qR(){const q=Q.qs[Q.i],n=Q.qs.length;$('#app').innerHTML=`<h1>${t(...LV[Q.l][0])} · ${Q.i+1}/${n}</h1><div class="pg"><i style="width:${Q.i/n*100}%"></i></div><div class="card"><p style="font-size:18px;margin-top:0">${q.t}</p>${q.o.map((o,k)=>`<button class="opt" onclick="ans(${k})">${o}</button>`).join('')}<div id="nx"></div></div>`}
+function ans(k){if(Q.a)return;Q.a=true;const q=Q.qs[Q.i],ok=q.o[k]===q.c;document.querySelectorAll('.opt').forEach((b,j)=>{if(q.o[j]===q.c)b.classList.add('ok');else if(j===k)b.classList.add('no')});if(ok)Q.s++;sfx(ok?'ok':'no');Q.res.push({tp:q.tp,ok,t:q.t,c:q.c,u:q.o[k]});$('#nx').innerHTML=`<button class="p" onclick="nextQ()">${Q.i<Q.qs.length-1?t('سؤال بعدی','Next'):t('دیدن کارنامه','See report card')}</button>`}
+function nextQ(){Q.a=false;if(Q.i<Q.qs.length-1){Q.i++;qR();return}finish()}
+function finish(){sfx('done');const n=Q.qs.length,s=Q.s,pct=s/n*100,ab=abil(Q.l,s*40/n),R=rkOf(ab),sec=Math.round((Date.now()-Q.t0)/1000),H=hist();H.push({l:Q.l,s,n,d:Date.now(),tm:sec});sv('chem-hist',JSON.stringify(H.slice(-30)));
+const tp={};Q.res.forEach(r=>{tp[r.tp]=tp[r.tp]||[0,0];tp[r.tp][1]++;if(r.ok)tp[r.tp][0]++});const ks=Object.keys(tp).sort((a,b)=>tp[a][0]/tp[a][1]-tp[b][0]/tp[b][1]),weak=ks.find(k=>tp[k][0]/tp[k][1]<.7),bad=Q.res.filter(r=>!r.ok);
+$('#app').innerHTML=`<h1>${t('کارنامه','Report card')}</h1><div class="card" style="border-color:var(--ac)"><div class="mut" style="text-align:center">${dt(Date.now())} · ${t('سطح','Level')} ${t(...LV[Q.l][0])}</div><div class="row" style="margin-top:8px"><div style="flex:0 0 120px"><svg class="rg" viewBox="0 0 120 120" width="120" height="120"><defs><linearGradient id="gr"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac2)"/></linearGradient></defs><circle cx="60" cy="60" r="50" fill="none" stroke="var(--bd)" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${pct*3.1416} 314.16" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">${Math.round(pct)}%</text></svg></div><div style="text-align:center"><div style="font-size:42px">${R[2]}</div><div class="big" style="font-size:24px">${t(...R[1])}</div><div class="mut">${t('سطح توانایی شما','Your ability level')}</div></div></div>
+<div class="kv" style="margin-top:10px"><span>${t('نمره از ۲۰','Score /20')}</span><span><b>${(s/n*20).toFixed(1)}</b></span><span>${t('درست / غلط','Correct / wrong')}</span><span class="ltr">${s} / ${n-s}</span><span>${t('زمان','Time')}</span><span class="ltr">${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</span></div></div>
+<div class="card"><b>${t('عملکرد در هر موضوع','Performance by topic')}</b>${ks.map(k=>{const p=tp[k][0]/tp[k][1]*100;return`<div class="tp"><span>${t(...TP[k])}</span><div class="pg"><i style="width:${p}%"></i></div><span class="ltr">${tp[k][0]}/${tp[k][1]}</span></div>`}).join('')}<p class="mut">${weak?t('پیشنهاد: روی «'+TP[weak][0]+'» بیشتر تمرین کن.','Tip: practise “'+TP[weak][1]+'” more.'):t('همه‌ی موضوع‌ها قوی بود!','All topics look strong!')}</p></div>
+${bad.length?`<details class="card"><summary>${t('مرور پاسخ‌های غلط','Review wrong answers')} (${bad.length})</summary>${bad.slice(0,12).map(r=>`<p>${r.t}<br><span class="w ltr">✗ ${r.u}</span> <span class="g ltr">✓ ${r.c}</span></p>`).join('')}</details>`:''}
+<div class="row"><button class="p" onclick="startQ(${Q.l})">${t('آزمون تازه (سؤال‌های جدید)','Retry (new questions)')}</button>${pct>=70&&Q.l<2?`<button class="p" onclick="startQ(${Q.l+1})">${t('سطح بعدی','Next level')}</button>`:''}<button onclick="go('quiz')">${t('خانه','Home')}</button></div>`}
+let Q=null;
+applyUI();go(TABS.some(a=>a[0]===location.hash.slice(1))?location.hash.slice(1):'home');
+</script>
+</body>
+</html>
